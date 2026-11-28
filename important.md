@@ -13,3 +13,6 @@
 - 公开仓库的 Artifacts 任何登录用户都能下载（含已签名 IPA），敏感 App 需注意。
 - README 分英文（上）和中文（下）两部分，改功能说明时两边同步。
 - gh 安装在 C:\Program Files\GitHub CLI\gh.exe，可能不在旧 shell 的 PATH 里。
+- 界面测试在 iPhone、iPad 两台模拟器上并行跑，runner 很忙时 XCUITest 读一次界面要好几秒：等待（waitForExistence、
+  谓词 expectation）给 20 秒左右，5 秒会偶发超时。失败原因看 ios-logs/test-failures.txt。
+- SceneKit 的 SCNView 会把每个节点列成无障碍元素，XCUITest 每次查询都要遍历，能慢到几分钟：设 isAccessibilityElement = true。

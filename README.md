@@ -7,7 +7,7 @@ Build, test and package iOS / iPadOS / macOS apps from a Windows PC, without a M
 - **iOS**: an unsigned IPA (`MyApp-unsigned.ipa`) that you sign with your own Apple ID (e.g. Sideloadly); also a signed IPA if you add a certificate.
 - **macOS**: an ad-hoc signed universal (arm64 + x86_64) app as `.zip` and `.dmg`.
 - **Tests**: unit tests on iOS and macOS; XCUITest UI tests on both an iPhone and an iPad simulator. If tests fail, no IPA is produced, but screenshots and logs are still uploaded.
-- **Debugging output**: launch screenshots, a screenshot for every UI-test step, the app's `print()` output, system logs and the app's crash reports.
+- **Debugging output**: launch screenshots, a screenshot for every UI-test step, the app's `print()` output, system logs and the app's crash reports; when a test fails, the reason for each failure (`ios-logs/test-failures.txt`) plus the failure screenshots, UI hierarchy and screen recording.
 
 ## Quick start
 
