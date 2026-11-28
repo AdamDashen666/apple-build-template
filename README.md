@@ -35,9 +35,9 @@ Windows 不能运行 Xcode。这个模板把编译、测试、打包都放到 Gi
 | 产物（Actions 页面 Artifacts） | 内容 |
 |---|---|
 | `ios-app` | `MyApp-unsigned.ipa`（未签名，可用爱思助手 / Sideloadly 用自己的 Apple ID 签名安装）；配置了证书时还有 `MyApp-signed.ipa`（可直接装到描述文件登记过的 iPhone/iPad） |
-| `ios-screenshots` | App 在 iPhone / iPad 模拟器上启动后的截图；`ui/` 下是界面测试每一步的截图；测试失败时 `test-attachments/` 里有失败瞬间的截图 |
+| `ios-screenshots` | App 在 iPhone / iPad 模拟器上启动后的截图；`ui/` 下是界面测试每一步的截图；测试失败时 `test-attachments/` 里有失败瞬间的截图、界面层级和录屏（`manifest.json` 对应到每个测试） |
 | `macos-app` | `MyApp-macOS.zip` / `.dmg`（ad-hoc 签名；首次打开需右键 →“打开”，或在“隐私与安全性”里允许） |
-| `ios-logs` / `macos-screenshots-and-logs` | 编译和测试日志、`*-stdout.log`（App 里 `print()` 的输出）、`*-runtime.log`（系统日志）、`crashes/`（崩溃报告） |
+| `ios-logs` / `macos-screenshots-and-logs` | 编译和测试日志、`*-stdout.log`（App 里 `print()` 的输出）、`*-runtime.log`（系统日志）、`crashes/`（崩溃报告）；测试失败时 `test-failures.txt` 是每个失败的原因（断言消息、超时等，从 xcresult 取出） |
 
 单元测试（`Tests/`）在 iOS 和 macOS 上运行；界面自动化测试（`UITests/`，XCUITest）在 iPhone 和 iPad 模拟器上各跑一遍。测试失败则不产出 IPA，但截图和日志照样上传，方便排查。
 
